@@ -9,8 +9,64 @@ Introduction
 This convention is for standardizing the names of particle species, e.g. in
 particle physics.
 
-These names are the values of the `speciesType` attribute of `mesh records`
-and `particle groups`, which is defined in the [base standard](STANDARD.md).
+Mesh Based Records
+------------------
+
+### Additional Attributes for each `mesh record`
+
+The following additional attribute for `mesh records` is defined in this
+extension:
+
+- `speciesType`
+  - type: *(string)*
+  - description:
+      the particle species in this record;
+      multiple species can be indicated at the same time as a semicolon-separated list
+  - allowed values:
+    - a single *particle species*, which is either:
+      - a species name defined in *Species Names* below, or
+      - `other:` followed by any number of spaces (ascii 0x20) or
+        visible ("printing") ascii characters, i.e. ascii 0x21 to 0x7e
+    - a *particle species list*, which is multiple species names
+      separated by a single semicolon character `;`.
+      A trailing semicolon `;` is allowed, but not required.
+  - note:
+      a file that uses this attribute must list `SpeciesType` in `openPMDextension`
+  - note:
+      a species name in this attribute **must not** include a charge state;
+      the charge state is given per particle
+  - note:
+      a particle species list containing only a single item **must** be treated as a single species
+  - note:
+      `other:` can *only* be used for single species, it is forbidden in lists
+  - note:
+      the list separator is a sole `;`. Neither spaces around it nor empty list items
+      (two semicolons following each other `;;`) are allowed.
+      However, a single trailing semicolon `;` **must** be ignored.
+  - note:
+      the following values **should not** be used, even if they are allowed above:
+      `other:`, as it does not specify any content,
+      and trailing spaces, as they can lead to ambiguous display
+  - examples:
+    - `electron`: an electron density
+    - `electron;proton;#12C`: a plasma's local charge density
+
+Particle Records
+----------------
+
+### Additional Attributes for each `particle group`
+
+The following additional attribute for `particle groups` is defined in this
+extension:
+
+- `speciesType`
+  - type: *(string)*
+  - description:
+      the particle species in this particle group;
+      the allowed values and rules are those of `speciesType` for a `mesh record`
+  - examples:
+    - `electron`: an electron `particle group`
+    - `other:apple`: an apple `particle group`
 
 Species Names
 -------------

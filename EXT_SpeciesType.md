@@ -182,9 +182,9 @@ Isomers, which have the same atoms arranged differently, are not distinguished.
 
 The charge of an atom or molecule is written after it as `+` or `-` followed
 by the size of the charge in units of the elementary charge. For a charge of
-one, the number can be left out, so `Cl-` and `Cl-1` are the same. For a
-charge of up to three, the sign can be repeated instead, so `He++` and `He+2`
-are the same. Examples:
+one, the number can be left out, so `Cl-` and `Cl-1` are the same. The sign
+can be repeated instead of giving the number, so `He++` and `He+2` are the
+same. Examples:
 
 - `H+` for a hydrogen ion
 - `#3He+2` or `#3He++` for a fully ionized helium-3 atom

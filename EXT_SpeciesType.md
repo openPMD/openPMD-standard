@@ -31,8 +31,6 @@ extension:
       separated by a single semicolon character `;`.
       A trailing semicolon `;` is allowed, but not required.
   - note:
-      a file that uses this attribute must list `SpeciesType` in `openPMDextension`
-  - note:
       a species name in this attribute **must not** include a charge state;
       the charge state is given per particle
   - note:
